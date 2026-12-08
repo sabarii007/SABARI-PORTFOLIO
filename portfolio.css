@@ -826,6 +826,7 @@ footer nav {
         padding: 5px;
         font-size: 12px;
         align-items: center;
+        justify-content: space-between;
     }
     footer nav {
         gap: 10px;
