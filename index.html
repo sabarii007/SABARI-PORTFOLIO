@@ -4,6 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Sabari - 2026 CSE graduate learning Java full stack development. View my projects and resume.">
+    <meta property="og:title" content="Sabari | Java Full Stack Developer">
+    <meta property="og:description" content="My projects, skills and resume.">
+    <meta property="og:image" content="https://sabarii007.github.io/SABARI-PORTFOLIO/profileimage.png">
+    <meta property="og:url" content="https://sabarii007.github.io/SABARI-PORTFOLIO/">
     <title>Sabari | Java Full Stack Developer</title>
     <link rel="stylesheet" href="portfolio.css">
     <link rel="stylesheet" href="variables.css">
@@ -26,7 +32,7 @@
             <a href="#skills">Skills</a>
             <a href="#projects">Projects</a>
             <a href="#contact">Contact</a>
-            
+
 
         </nav>
     </div>
@@ -40,7 +46,8 @@
             <h1>Hi, I'M SABARI </h1>
             <h3>Java FullStack Developer</h3>
             <p>I build responsive websites with HTML, CSS and JavaScript, including Explore Pollachi, a city guide for
-                my town. I'm a 2026 CSE graduate learning Java full stack development and looking for an entry-level developer
+                my town. I'm a 2026 CSE graduate learning Java full stack development and looking for an entry-level
+                developer
                 role.</p>
 
             <section class="home-buttons">
@@ -203,8 +210,7 @@
             <section class="project1">
                 <img src="weather_app_image.png" alt="Weather App screenshot">
                 <div class="project-text">
-                    <h3 class="text-accent mb-10"><a class="link-accent"
-                            href="" target="_blank">Weather App ↗</a></h3>
+                    <h3 class="text-accent mb-10"><a class="link-accent" href="#" target="_blank">Weather App ↗</a></h3>
                     <p class="project-desc">A responsive weather application
                         that fetches
                         real-time
@@ -226,8 +232,7 @@
             <section class="project2">
                 <img src="pneumonia_xray_image.png" alt="Chest X-ray sample">
                 <div class="project-text">
-                    <h3 class="text-accent mb-10"><a class="link-accent"
-                            href="" target="_blank">Pneumonia Detection
+                    <h3 class="text-accent mb-10"><a class="link-accent" href="#" target="_blank">Pneumonia Detection
                             from Chest X-rays ↗</a></h3>
                     <p class="project-desc">A deep learning model using
                         DenseNet121 to
@@ -306,26 +311,27 @@
         </section>
 
         <section class="form-container">
-            <form action="" class="form" id="form" novalidate>
+            <form action="https://formspree.io/f/xrpkblav" method="POST" class="form" id="form" novalidate>
                 <nav>
-                    <input type="text" id="name" placeholder=" Your Name" class="name" minlength="3">
+                    <input type="text" id="name" name="name" placeholder="Your Name" class="name">
                     <p id="nameerror"></p>
 
-                    <input type="email" id="email" placeholder="Your Email" class="email-box">
+                    <input type="email" id="email" name="email" placeholder="Your Email" class="email-box">
                     <p id="emailerror"></p>
                 </nav>
-                <input type="text" id="subject" minlength="5" placeholder="Subject" class="subject">
+                <input type="text" id="subject" name="subject" placeholder="Subject" class="subject">
                 <p id="subjecterror"></p>
 
-                <textarea name="" id="message" rows="5" placeholder="Your Message" class="textarea" maxlength="200"
-                    minlength="5"></textarea>
+                <textarea id="message" name="message" rows="5" placeholder="Your Message" class="textarea"
+                    maxlength="200"></textarea>
                 <p id="messageerror"></p>
-                <nav class="button">
-                    <button class="form-btn form-btn-outline" type="submit" id="submit">Submit</button>
-                    <button class="form-btn form-btn-accent" type="reset" id="reset">Reset</button>
-                </nav>
-            </form>
 
+                <nav class="button">
+                    <button class="form-btn form-btn-outline" type="submit">Submit</button>
+                    <button class="form-btn form-btn-accent" type="reset">Reset</button>
+                </nav>
+                <p id="formstatus" class="text-white"></p>
+            </form>
         </section>
 
 

@@ -227,7 +227,7 @@ body {
         gap: 4px;
     }
 
-    .pm-slide .project-text nav button {
+    .pm-slide .project-text nav span {
         width: auto;
         padding: 5px 10px;
         font-size: 10px;

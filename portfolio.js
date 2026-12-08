@@ -24,78 +24,64 @@ navLinks.forEach(function (link) {
 
 //FORM VALIDATION
 let form = document.getElementById("form");
+let formstatus = document.getElementById("formstatus");
 
+function setError(id, text) {
+    document.getElementById(id + "error").textContent = text;
+    return text === "";
+}
 
-form.addEventListener("submit", function (event) {
+form.addEventListener("submit", async function (event) {
     event.preventDefault();
+    formstatus.textContent = "";
 
-    let name = document.getElementById("name");
-    let email = document.getElementById("email");
-    let subject = document.getElementById("subject");
-    let message = document.getElementById("message");
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let subject = document.getElementById("subject").value.trim();
+    let message = document.getElementById("message").value.trim();
+    let emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-    let nameerror = document.getElementById("nameerror");
-    let emailerror = document.getElementById("emailerror");
-    let subjecterror = document.getElementById("subjecterror");
-    let messageerror = document.getElementById("messageerror");
+    let results = [
+        setError("name", name ? "" : "Name is required"),
+        setError("email", emailOk ? "" : "Enter a valid Email"),
+        setError("subject", subject ? "" : "Subject is required"),
+        setError("message", message ? "" : "Message is required")
+    ];
 
-    nameerror.textContent = "";
-    emailerror.textContent = "";
-    subjecterror.textContent = "";
-    messageerror.textContent = "";
-
-    let isvalid = true;
-
-    if (name.value.trim() === "") {
-        nameerror.textContent = "Name is required";
-        isvalid = false;
-    }
-    if (email.value.trim() === "") {
-        emailerror.textContent = "Email is required";
-        isvalid = false;
-    }
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
-        emailerror.textContent = "Enter a valid Email";
-        isvalid = false;
-    }
-    if (subject.value.trim() === "") {
-        subjecterror.textContent = "Subject is required";
-        isvalid = false;
-    }
-    if (message.value.trim() === "") {
-        messageerror.textContent = "Message is required";
-        isvalid = false;
+    if (results.includes(false)) {
+        return;
     }
 
-    if (isvalid) {
-        let mailBody = "Name: " + name.value.trim() + "\nEmail: " + email.value.trim() + "\n\n" + message.value.trim();
-        window.location.href = "mailto:sabari12680@gmail.com?subject=" + encodeURIComponent(subject.value.trim()) + "&body=" + encodeURIComponent(mailBody);
-        form.querySelectorAll("input, textarea").forEach(function (field) {
-            field.value = "";
+    let button = form.querySelector('button[type="submit"]');
+    button.disabled = true;
+    formstatus.textContent = "Sending...";
+
+    try {
+        let response = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form),
+            headers: { Accept: "application/json" }
         });
 
-        nameerror.textContent = "";
-        emailerror.textContent = "";
-        subjecterror.textContent = "";
-        messageerror.textContent = "";
+        if (!response.ok) {
+            throw new Error("Send failed");
+        }
 
+        form.reset();
+        formstatus.textContent = "Message sent successfully!";
+    } catch (error) {
+        formstatus.textContent = "Message not sent. Please try again.";
     }
+
+    button.disabled = false;
 });
 
-form.addEventListener("reset", function (event) {
-    let nameerror = document.getElementById("nameerror");
-    let emailerror = document.getElementById("emailerror");
-    let subjecterror = document.getElementById("subjecterror");
-    let messageerror = document.getElementById("messageerror");
-
-    nameerror.textContent = "";
-    emailerror.textContent = "";
-    subjecterror.textContent = "";
-    messageerror.textContent = "";
-
+form.addEventListener("reset", function () {
+    ["name", "email", "subject", "message"].forEach(function (id) {
+        setError(id, "");
+    });
+    formstatus.textContent = "";
 });
-
-
 // READ MORE /READ LESS
 
 let abouttext = document.getElementById("abouttext");
