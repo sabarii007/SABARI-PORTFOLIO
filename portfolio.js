@@ -220,6 +220,7 @@ document.querySelectorAll(".project-contents > section").forEach(function (card,
 function openProjects() {
     projectModal.classList.add("open");
     projectModal.setAttribute("aria-hidden", "false");
+    document.getElementById("pmClose").focus();
     document.body.style.overflow = "hidden";
     pmTrack.style.transition = "none";
     showSlide(0);
